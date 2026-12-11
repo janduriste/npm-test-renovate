@@ -12,7 +12,7 @@
     "@fastify/swagger-ui": "^5.0.0",
     "@fastify/type-provider-typebox": "^5.0.0",
     "@sinclair/typebox": "^0.33.11",
-    "@typegoose/typegoose": "^12.7.0",
+    "@typegoose/typegoose": "^13.0.0",
     "@types/mongoose-aggregate-paginate-v2": "^1.0.12",
     "@types/pdfmake": "^0.3.2",
     "axios": "^1.8.4",
