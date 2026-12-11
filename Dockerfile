@@ -1,4 +1,4 @@
-ARG NODE_VERSION=node:26.13.1-alpine
+ARG NODE_VERSION=node:26.15.0-alpine
 ARG NGINX_VERSION=nginx:1.31.9-alpine
 
 FROM $NODE_VERSION as builder
