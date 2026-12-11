@@ -31,7 +31,7 @@
     "nanoid": "^3.3.7",
     "node-schedule": "^2.1.1",
     "otpauth": "^9.3.2",
-    "paseto": "^3.1.4",
+    "paseto": "^4.0.0",
     "pdfmake": "^0.3.5",
     "prom-client": "^13.2.0",
     "@eslint/js": "^9.38.0",
