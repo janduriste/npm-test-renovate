@@ -6,7 +6,7 @@ RUN npm ci
 RUN npm run build
 
 # server
-FROM nginx:1.31.9-alpine-slim as runner
+FROM nginx:1.31.11-alpine-slim as runner
 RUN rm -rf /usr/share/nginx/html/*
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /app/build /usr/share/nginx/html
