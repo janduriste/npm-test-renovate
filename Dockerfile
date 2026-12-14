@@ -1,14 +1,14 @@
-ARG NODE_VERSION=node:26.13.1-alpine
-ARG NGINX_VERSION=nginx:1.31.9-alpine
-
-FROM $NODE_VERSION as builder
-ARG env
+# builder
+FROM node:26.13.1-slim as builder
 WORKDIR /app
 COPY . .
 RUN npm ci
-RUN npx ng build --c=${env} --output-hashing all
+RUN npm run build
 
-FROM $NGINX_VERSION
+# server
+FROM nginx:1.31.9-alpine-slim as runner
+RUN rm -rf /usr/share/nginx/html/*
 COPY nginx.conf /etc/nginx/nginx.conf
-COPY --from=builder /app/dist/dc-plus-admin-portal /usr/share/nginx/html
-EXPOSE 4200
+COPY --from=builder /app/build /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
