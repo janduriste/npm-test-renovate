@@ -1,14 +1,14 @@
-# builder
-FROM node:26.13.1-slim as builder
+# build stage
+FROM node:lts-alpine AS build-stage
 WORKDIR /app
+COPY package*.json ./
+RUN npm install
 COPY . .
-RUN npm ci
 RUN npm run build
 
-# server
-FROM nginx:1.31.9-alpine-slim as runner
-RUN rm -rf /usr/share/nginx/html/*
-COPY nginx.conf /etc/nginx/nginx.conf
-COPY --from=builder /app/build /usr/share/nginx/html
+
+# production stage
+FROM nginx:stable-alpine AS production-stage
+COPY --from=build-stage /app/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
