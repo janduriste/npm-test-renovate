@@ -16,7 +16,7 @@
     "font-awesome": "^4.7.0",
     "ng2-charts": "^2.2.3",
     "ngx-bootstrap": "^6.2.0",
-    "rxjs": "~6.5.4",
+    "rxjs": "~7.8.0",
     "tslib": "^1.10.0",
     "zone.js": "~0.10.2",
     "@angular-devkit/build-angular": "~0.900.1",
