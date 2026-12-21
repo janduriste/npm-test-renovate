@@ -1,4 +1,4 @@
-ARG NODE_VERSION=node:24.21.0-alpine3.23
+ARG NODE_VERSION=node:24.23.0-alpine3.23
 
 FROM $NODE_VERSION AS builder
 
