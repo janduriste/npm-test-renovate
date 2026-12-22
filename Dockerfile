@@ -1,24 +1,15 @@
-ARG NODE_VERSION=node:24.21.0-alpine3.23
+ARG NODE_VERSION=node:22.23.5-alpine3.25
 
 FROM $NODE_VERSION AS builder
-
-ENV CI="true"
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-
-RUN corepack enable
-
+ARG env
 WORKDIR /app
-COPY ./package.json ./pnpm-lock.yaml ./pnpm-workspace.yaml ./tsconfig.json /app/
-COPY ./lib /app/lib
+COPY . .
+RUN npm ci
+RUN npx ng build --configuration=${env} --output-hashing all
 
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile && \
-    pnpm build
-
-# runner
 FROM $NODE_VERSION
+RUN apk upgrade --no-cache
 WORKDIR /app
-COPY --from=builder /app/build/ /app/
-COPY --from=builder /app/node_modules/ /app/node_modules/
-EXPOSE 3000
-CMD ["node", "./lib/app.js"]
+COPY --from=builder /app/dist/qworkingo-website/ .
+EXPOSE 4000
+CMD ["node", "server/server.mjs"]
